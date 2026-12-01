@@ -19,6 +19,9 @@ def main() -> None:
         raise SystemExit("entry is empty or only whitespace")
     if not 1 <= len(ENTRY) <= 199:
         raise SystemExit(f"entry is {len(ENTRY)} characters, must be 1-199")
+    # One line, one sentence: the pitch lands in a single breath.
+    if ENTRY.count(".") != 1:
+        raise SystemExit("entry must be a single sentence")
     if "\n" in ENTRY:
         raise SystemExit("entry must be a single line")
     os.makedirs("/output", exist_ok=True)
